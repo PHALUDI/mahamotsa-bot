@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mahamotsa Bot Trader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    #app {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+    }
+    pre {
+      background: #eee;
+      padding: 10px;
+      border-radius: 5px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h2>📊 Mahamotsa Bot Trader</h2>
+    <input id="key" type="text" placeholder="Enter License Key" />
+    <button onclick="verify()">Verify License</button>
+    <button onclick="fetchSignal()">Fetch Signal</button>
+    <pre id="output">Waiting...</pre>
+  </div>
+
+  <script>
+    const baseUrl = "https://mahamotsa-license.onrender.com";
+
+    async function verify() {
+      const key = document.getElementById("key").value.trim();
+      if (!key) return show("⚠️ Please enter a license key.");
+      try {
+        const res = await fetch(`${baseUrl}/verify?key=${encodeURIComponent(key)}`);
+        const data = await res.json();
+        show("✅ Verify Response:\n" + JSON.stringify(data, null, 2));
+      } catch (err) {
+        show("❌ Error: " + err);
+      }
+    }
+
+    async function fetchSignal() {
+      const key = document.getElementById("key").value.trim();
+      if (!key) return show("⚠️ Please enter a license key.");
+      try {
+        const res = await fetch(`${baseUrl}/signal?key=${encodeURIComponent(key)}&symbol=XAUUSD`);
+        const data = await res.json();
+        show("📈 Signal:\n" + JSON.stringify(data, null, 2));
+      } catch (err) {
+        show("❌ Error: " + err);
+      }
+    }
+
+    function show(msg) {
+      document.getElementById("output").innerText = msg;
+    }
+  </script>
+</body>
+  </html>
